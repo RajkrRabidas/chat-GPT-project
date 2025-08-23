@@ -1,66 +1,69 @@
-import React, { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import '../App.css'
-import axios from 'axios'
+import React, { useState } from 'react';
+import { Link,useNavigate } from 'react-router-dom';
+import axios from 'axios';
+
 
 const Login = () => {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const navigate = useNavigate()
+    const [ form, setForm ] = useState({ email: '', password: '' });
+    const [ submitting, setSubmitting ] = useState(false);
+    const navigate = useNavigate();
+    
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
+    function handleChange(e) {
+        const { name, value } = e.target;
+        setForm({ ...form, [name]: value });
+    }
 
-    axios.post('http://localhost:3000/api/auth/login', { 
-      email, password
-    },
-    {
-      withCredentials: true
-    }).then((res) => {
-      console.log(res)
-      navigate("/")
-    }).catch((err)=> {
-      console.error(err)
-    }).finally(() => {
-      setEmail('')
-      setPassword('')
-    })
-  }
+    async function handleSubmit(e) {
+        e.preventDefault();
+        setSubmitting(true);
 
-  return (
-    <main className="auth-page">
-      <section className="auth-card" aria-labelledby="login-heading">
-        <h1 id="login-heading" className="auth-title">Sign in</h1>
-        <form className="auth-form" onSubmit={handleSubmit} autoComplete="on">
-          <label className="input-group">
-            <span className="label">Email</span>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              placeholder="you@example.com"
-            />
-          </label>
 
-          <label className="input-group">
-            <span className="label">Password</span>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              placeholder="Enter your password"
-            />
-          </label>
+        console.log(form);
 
-          <button type="submit" className="btn-primary">Login</button>
-        </form>
+        axios.post("http://localhost:3000/api/auth/login", {
+            email: form.email,
+            password: form.password
+        },
+            {
+                withCredentials: true
+            }
+        ).then((res) => {
+            console.log(res);
+            navigate("/");
+        }).catch((err) => {
+            console.error(err);
+        }).finally(() => {
+            setSubmitting(false);
+        });
 
-        <p className="muted">New here? <Link to="/register">Create an account</Link></p>
-      </section>
-    </main>
-  )
-}
+    }
 
-export default Login
+    return (
+        <div className="center-min-h-screen">
+            <div className="auth-card" role="main" aria-labelledby="login-heading">
+                <header className="auth-header">
+                    <h1 id="login-heading">Sign in</h1>
+                    <p className="auth-sub">Welcome back. We've missed you.</p>
+                </header>
+                <form className="auth-form" onSubmit={handleSubmit} noValidate>
+                    <div className="field-group">
+                        <label htmlFor="login-email">Email</label>
+                        <input id="login-email" name="email" type="email" autoComplete="email" placeholder="you@example.com"  onChange={handleChange} required />
+                    </div>
+                    <div className="field-group">
+                        <label htmlFor="login-password">Password</label>
+                        <input id="login-password" name="password" type="password" autoComplete="current-password" placeholder="Your password"  onChange={handleChange} required />
+                    </div>
+                    <button type="submit" className="primary-btn" disabled={submitting}>
+                        {submitting ? 'Signing in...' : 'Sign in'}
+                    </button>
+                </form>
+                <p className="auth-alt">Need an account? <Link to="/register">Create one</Link></p>
+            </div>
+        </div>
+    );
+};
+
+export default Login;
+

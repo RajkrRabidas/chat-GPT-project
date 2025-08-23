@@ -1,98 +1,85 @@
-import React, { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import axios from 'axios'
-import '../App.css'
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
 const Register = () => {
-  const [email, setEmail] = useState('')
-  const [firstName, setFirstName] = useState('')
-  const [lastName, setLastName] = useState('')
-  const [password, setPassword] = useState('')
-  const navigate = useNavigate()
+    const [ form, setForm ] = useState({ email: '', firstname: '', lastname: '', password: '' });
+    const [ submitting, setSubmitting ] = useState(false);
+    const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    axios.post('http://localhost:3000/api/auth/register', {
-      email,
-      fullName: {
-        firstName,
-        lastName
-      },
-      password
-    },{
-      withCredentials: true
-    }).then((res) => {
-      console.log(res)
-      navigate("/")
-    }).catch((err) => {
-      console.error(err)
-    }).finally(() => {
-      setEmail('')
-      setFirstName('')
-      setLastName('')
-      setPassword('')
-    })
-  }
 
-  return (
-    <main className="auth-page">
-      <section className="auth-card" aria-labelledby="register-heading">
-        <h1 id="register-heading" className="auth-title">Create account</h1>
+    function handleChange(e) {
+        const { name, value } = e.target;
+        setForm(f => ({ ...f, [ name ]: value }));
+    }
 
-        <form className="auth-form" onSubmit={handleSubmit} autoComplete="on">
-          <label className="input-group">
-            <span className="label">Email</span>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              placeholder="you@example.com"
-            />
-          </label>
+    async function handleSubmit(e) {
+        e.preventDefault();
+        setSubmitting(true);
+        console.log(form);
 
-          <div className="row">
-            <label className="input-group col">
-              <span className="label">First name</span>
-              <input
-                type="text"
-                value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
-                required
-                placeholder="First name"
-              />
-            </label>
+        axios.post("http://localhost:3000/api/auth/register", {
+            email: form.email,
+            fullName: {
+                firstName: form.firstname,
+                lastName: form.lastname
+            },
+            password: form.password
+        }, {
+            withCredentials: true
+        }).then((res) => {
+            console.log(res);
+            navigate("/");
+        }).catch((err) => {
+            console.error(err);
+            alert('Registration failed (placeholder)');
+        })
 
-            <label className="input-group col">
-              <span className="label">Last name</span>
-              <input
-                type="text"
-                value={lastName}
-                onChange={(e) => setLastName(e.target.value)}
-                required
-                placeholder="Last name"
-              />
-            </label>
-          </div>
+        try {
+            // Placeholder: integrate real registration logic / API call.
 
-          <label className="input-group">
-            <span className="label">Password</span>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              placeholder="Create a password"
-            />
-          </label>
+        } catch (err) {
+            console.error(err);
+        } finally {
+            setSubmitting(false);
+        }
+    }
 
-          <button type="submit" className="btn-primary">Create account</button>
-        </form>
+    return (
+        <div className="center-min-h-screen">
+            <div className="auth-card" role="main" aria-labelledby="register-heading">
+                <header className="auth-header">
+                    <h1 id="register-heading">Create account</h1>
+                    <p className="auth-sub">Join us and start exploring.</p>
+                </header>
+                <form className="auth-form" onSubmit={handleSubmit} noValidate>
+                    <div className="field-group">
+                        <label htmlFor="email">Email</label>
+                        <input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" value={form.email} onChange={handleChange} required />
+                    </div>
+                    <div className="grid-2">
+                        <div className="field-group">
+                            <label htmlFor="firstname">First name</label>
+                            <input id="firstname" name="firstname" placeholder="Jane" value={form.firstname} onChange={handleChange} required />
+                        </div>
+                        <div className="field-group">
+                            <label htmlFor="lastname">Last name</label>
+                            <input id="lastname" name="lastname" placeholder="Doe" value={form.lastname} onChange={handleChange} required />
+                        </div>
+                    </div>
+                    <div className="field-group">
+                        <label htmlFor="password">Password</label>
+                        <input id="password" name="password" type="password" autoComplete="new-password" placeholder="Create a password" value={form.password} onChange={handleChange} required minLength={6} />
+                    </div>
+                    <button type="submit" className="primary-btn" disabled={submitting}>
+                        {submitting ? 'Creating...' : 'Create Account'}
+                    </button>
+                </form>
+                <p className="auth-alt">Already have an account? <Link to="/login">Sign in</Link></p>
+            </div>
+        </div>
+    );
+};
 
-        <p className="muted">Already have an account? <Link to="/login">Sign in</Link></p>
-      </section>
-    </main>
-  )
-}
+export default Register;
 
-export default Register

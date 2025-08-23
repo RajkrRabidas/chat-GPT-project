@@ -1,34 +1,29 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react';
 
 const ThemeToggle = () => {
   const [theme, setTheme] = useState(() => {
-    try{
-      return localStorage.getItem('theme')
-    }catch{ return null }
-  })
+    return localStorage.getItem('theme') || 'light';
+  });
 
   useEffect(() => {
-    const apply = (value) => {
-      if(value){
-        document.documentElement.setAttribute('data-theme', value)
-      } else {
-        document.documentElement.removeAttribute('data-theme')
-      }
-    }
-    apply(theme)
-  }, [theme])
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
 
-  const toggle = () => {
-    const next = theme === 'dark' ? 'light' : 'dark'
-    setTheme(next)
-    try{ localStorage.setItem('theme', next) }catch{}
+  function toggleTheme() {
+    setTheme(t => (t === 'light' ? 'dark' : 'light'));
   }
 
   return (
-    <button aria-label="Toggle theme" onClick={toggle} className="theme-toggle">
-      {theme === 'dark' ? '🌙 Dark' : theme === 'light' ? '☀️ Light' : '🖥️ System'}
+    <button
+      type="button"
+      onClick={toggleTheme}
+      className="theme-toggle"
+      aria-label={theme === 'light' ? 'Activate dark mode' : 'Activate light mode'}
+    >
+      {theme === 'light' ? '🌙' : '☀️'}
     </button>
-  )
-}
+  );
+};
 
-export default ThemeToggle
+export default ThemeToggle;
