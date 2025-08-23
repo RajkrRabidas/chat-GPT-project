@@ -1,0 +1,29 @@
+@import './styles/theme.css';
+
+/* Global (mobile-first) */
+*{ box-sizing: border-box; }
+html,body,#root{ height:100%; }
+body{
+	margin:0;
+	font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	background: var(--bg);
+	color: var(--text);
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+	line-height:1.4;
+}
+
+a{ color:var(--primary); text-decoration:none }
+
+.muted{ color:var(--muted); font-size:0.95rem }
+
+/* Utility container */
+.container{ max-width:1100px; margin:0 auto; padding:16px; }
+
+/* small helper */
+.sr-only{ position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden }
+
+/* Make container padding more generous on larger screens */
+@media (min-width:720px){
+	.container{ padding:24px }
+}

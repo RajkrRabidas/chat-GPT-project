@@ -1,0 +1,97 @@
+/* Shared auth page styles (mobile-first) */
+
+.topbar{
+	padding: 5px 18px;
+}
+
+.auth-page{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 28px 16px;
+	background: linear-gradient(180deg, transparent 0%, transparent 100%);
+}
+
+.auth-card{
+	width: 100%;
+	max-width: 520px;
+	background: var(--card);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	padding: 22px;
+	border: 1px solid var(--input-border);
+}
+
+.auth-title{
+	margin: 0 0 12px 0;
+	font-size: 1.4rem;
+	letter-spacing: -0.2px;
+}
+
+.auth-form{ display: block; }
+
+.input-group{ display: block; margin-bottom: 14px; }
+.input-group .label{ display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px }
+.input-group input{
+	width: 100%;
+	padding: 12px 12px;
+	border-radius: 10px;
+	border: 1px solid var(--input-border);
+	background: var(--input-bg);
+	color: var(--text);
+	font-size: 1rem;
+}
+.input-group input::placeholder{ color: var(--muted) }
+
+.row{ display: flex; gap: 12px; flex-direction: column }
+.row .col{ flex: 1 }
+
+.btn-primary{
+	display: inline-block;
+	width: 100%;
+	padding: 12px 14px;
+	border-radius: 10px;
+	border: 0;
+	background: var(--primary);
+	color: var(--primary-contrast);
+	font-weight: 600;
+	font-size: 1rem;
+	cursor: pointer;
+	margin-top: 6px;
+}
+.btn-primary:hover{ opacity: 0.96 }
+
+.muted{ color: var(--muted); font-size: 0.95rem }
+
+.auth-card .muted{ margin-top: 12px }
+
+/* Larger screens: make form narrower and align elements in two-column where appropriate */
+@media (min-width: 720px){
+	.auth-card{ padding: 28px 32px }
+	.row{ flex-direction: row }
+}
+
+@media (min-width: 1024px){
+	.auth-page{ padding: 40px }
+	.auth-card{ max-width: 640px }
+}
+
+/* Topbar */
+.topbar{
+	background: transparent;
+	border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.topbar .topbar-inner{
+	display: flex; align-items: center; justify-content: space-between; padding: 12px 0;
+}
+.brand{ font-weight: 700; letter-spacing: -0.2px }
+
+.theme-toggle{
+	background: transparent; border: 1px solid var(--input-border); padding: 8px 12px; border-radius: 10px; cursor: pointer;
+	color: var(--text); font-weight: 600;
+}
+.theme-toggle:hover{ transform: translateY(-1px) }
+
+/* make topbar subtle in dark mode */
+[data-theme='dark'] .topbar{ border-bottom-color: rgba(255,255,255,0.04) }
+

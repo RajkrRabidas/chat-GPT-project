@@ -1,0 +1,48 @@
+/* Centralized theme variables (light + dark) */
+:root{
+  --bg: #ffffff;
+  --card: #f7f7fb;
+  --text: #0f1724;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --primary-contrast: #ffffff;
+  --input-bg: #ffffff;
+  --input-border: #e5e7eb;
+  --radius: 12px;
+  --shadow: 0 6px 20px rgba(15,23,36,0.08);
+}
+
+[data-theme='dark']{
+  --bg: #0b1020;
+  --card: #0f1724;
+  --text: #e6eef8;
+  --muted: #9aa6bf;
+  --primary: #3b82f6;
+  --primary-contrast: #0b1220;
+  --input-bg: #0b1220;
+  --input-border: #1f2937;
+  --radius: 12px;
+  --shadow: 0 8px 30px rgba(2,6,23,0.6);
+}
+
+/* Smooth transitions when theme changes */
+:root, [data-theme='dark']{
+  transition: background-color 220ms linear, color 220ms linear, box-shadow 220ms linear;
+}
+
+/* If user hasn't set a preference, follow the OS-level preference */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    /* apply the dark variables by duplicating them here for systems that prefer dark */
+    --bg: #0b1020;
+    --card: #0f1724;
+    --text: #e6eef8;
+    --muted: #9aa6bf;
+    --primary: #3b82f6;
+    --primary-contrast: #0b1220;
+    --input-bg: #0b1220;
+    --input-border: #1f2937;
+    --radius: 12px;
+    --shadow: 0 8px 30px rgba(2,6,23,0.6);
+  }
+}
