@@ -45,7 +45,7 @@ const Home = () => {
     if (!title) return;
 
     const response = await axios.post(
-      "http://localhost:3000/api/chat/",
+      "https://chat-gpt-64yc.onrender.com/api/chat/",
       {
         title,
       },
@@ -72,12 +72,12 @@ const Home = () => {
   // Ensure at least one chat exists initially
   useEffect(() => {
     axios
-      .get("http://localhost:3000/api/chat/", { withCredentials: true })
+      .get("https://chat-gpt-64yc.onrender.com/api/chat/", { withCredentials: true })
       .then((response) => {
         dispatch(setChats(response.data.chats.reverse()));
       });
 
-    const tempSocket = io("http://localhost:3000", { withCredentials: true });
+    const tempSocket = io("https://chat-gpt-64yc.onrender.com", { withCredentials: true });
     tempSocket.on("ai-response", (messagePayload) => {
       console.log("Socket connected", messagePayload);
       // only append AI message to the currently selected chat in the UI
@@ -123,7 +123,7 @@ dispatch(setInput(""))
 
   const getMessages = async (chatId) => {
     const response = await axios.get(
-      `http://localhost:3000/api/chat/messages/${chatId}`,
+      `https://chat-gpt-64yc.onrender.com/api/chat/messages/${chatId}`,
       { withCredentials: true }
     );
     // console.log(response.data);
