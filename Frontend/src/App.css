@@ -1,3 +1,4 @@
+/* @import "tailwindcss"; */
 @import url('./styles/theme.css');
 
 * {
@@ -133,9 +134,9 @@ form.auth-form .field-group input {
 button.primary-btn {
   appearance: none;
   cursor: pointer;
-  border: 1px solid var(--color-primary);
-  background: var(--color-primary);
-  color: #fff;
+  /* border: 1px solid var(--color-primary); */
+  background: #facc15;
+  color: #000;
   font: inherit;
   font-weight: var(--font-weight-medium);
   padding: var(--space-3) var(--space-5);
@@ -144,11 +145,12 @@ button.primary-btn {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
+  border: none;
   transition: background var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 button.primary-btn:hover {
-  background: var(--color-primary-hover);
+  background: #eab308;
 }
 
 button.primary-btn:focus {
@@ -173,6 +175,9 @@ button.primary-btn:disabled {
 
 .auth-alt a {
   font-weight: var(--font-weight-medium);
+}
+.auth-alt a{
+  color: #facc15;
 }
 
 /* Theme toggle removed since system preference is used */

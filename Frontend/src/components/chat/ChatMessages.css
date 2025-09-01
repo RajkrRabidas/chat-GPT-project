@@ -1,11 +1,25 @@
 /* Container & flow */
 .messages {
     flex: 1;
+    width: 100%;
     overflow-y: auto;
-    padding: var(--space-5) min(max(4vw, var(--space-4)), 80px) var(--space-5);
+    margin: auto;
     display: flex;
     flex-direction: column;
     gap: var(--space-5);
+    max-width: 820px;
+}
+
+.hljs {
+  background: #1e1e1e !important; /* custom dark bg */
+  color: #f8f8f2 !important;      /* text color */
+  border-radius: 8px;
+  padding: 12px;
+}
+
+
+.messages::-webkit-scrollbar{
+    display: none;
 }
 
 .msg {

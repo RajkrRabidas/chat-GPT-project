@@ -6,10 +6,14 @@ const userModel = require("../models/user.model");
 const aiService = require("../services/ai.service");
 const messageModel = require("../models/message.model");
 const { createMemory, queryMemory } = require("../services/vector.service");
+const cors = require("cors");
 
 async function initSocketServer(httpServer) {
     const io = new Server(httpServer, {
-        /* options */
+        cors: {
+            origin: "http://localhost:5173",
+            credentials: true,
+        }
     });
 
     io.use(async function (socket, next) {
@@ -33,18 +37,8 @@ async function initSocketServer(httpServer) {
     });
 
     io.on("connection", (socket) => {
+
         socket.on("ai-message", async (messagePayload) => {
-
-            /*
-            const message = await messageModel.create({
-                chat: messagePayload.chat,
-                user: socket.user._id,
-                content: messagePayload.content,
-                role: "user",
-            });
-
-            const vectors = await aiService.generateVector(messagePayload.content);
-            */
 
             const [message, vectors] = await Promise.all([
                 messageModel.create({
@@ -66,22 +60,6 @@ async function initSocketServer(httpServer) {
                 },
             })
 
-            // const memory = await queryMemory({
-            //     queryVector: vectors,
-            //     limit: 3,
-            //     metadata: {},
-            // });
-
-
-            // const chatHistory = (
-            //     await messageModel
-            //         .find({
-            //             chat: messagePayload.chat,
-            //         })
-            //         .sort({ createdAt: -1 })
-            //         .limit(20)
-            //         .lean()
-            // ).reverse();
 
             const [memory, chatHistory] = await Promise.all([
                 queryMemory({
@@ -123,16 +101,6 @@ async function initSocketServer(httpServer) {
                 content: response,
                 chat: messagePayload.chat,
             });
-
-            /* const responseMessage = await messageModel.create({
-                 user: socket.user._id,
-                 chat: messagePayload.chat,
-                 content: response,
-                 role: "model",
-             });
- 
-             const responseVectors = await aiService.generateVector(response);
-             */
 
             const [responseMessage, responseVectors] = await Promise.all([
                 messageModel.create({
